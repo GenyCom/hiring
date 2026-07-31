@@ -2,30 +2,28 @@ name: Scan Emploi Quotidien
 
 on:
   schedule:
-    # S'exécute tous les jours à minuit UTC (soit 01h00 au Maroc)
     - cron: '0 0 * * *'
-  workflow_dispatch: # Ajoute un bouton pour lancer le script manuellement pour tester !
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Récupération du code
-        uses: actions/checkout@v3
+      - name: Recuperation du code
+        uses: actions/checkout@v4
 
       - name: Installation de Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Installation des bibliothèques
+      - name: Installation des bibliotheques
         run: |
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
-      - name: Exécution du script
+      - name: Execution du script
         env:
-          # Récupère le mot de passe caché dans les paramètres GitHub
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
         run: python linkedin.py
